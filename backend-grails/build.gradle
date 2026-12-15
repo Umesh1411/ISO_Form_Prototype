@@ -1,0 +1,54 @@
+plugins {
+    id 'groovy'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.educampus.iso'
+version = '1.0.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.grails.org/grails/core' }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.apache.groovy:groovy:4.0.22'
+    implementation 'org.apache.groovy:groovy-json:4.0.22'
+    implementation 'org.apache.groovy:groovy-dateutil:4.0.22'
+    
+    // MySQL Connector & H2 Embedded Fallback
+    runtimeOnly 'com.mysql:mysql-connector-j:8.3.0'
+    runtimeOnly 'com.h2database:h2:2.2.224'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+sourceSets {
+    main {
+        groovy {
+            srcDirs = ['src/main/groovy', 'grails-app/init', 'grails-app/controllers', 'grails-app/domain', 'grails-app/services']
+        }
+        resources {
+            srcDirs = ['src/main/resources', 'grails-app/conf']
+        }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-parameters'
+}
+
+tasks.withType(GroovyCompile).configureEach {
+    groovyOptions.parameters = true
+}
+
+springBoot {
+    mainClass = 'educampus.Application'
+}

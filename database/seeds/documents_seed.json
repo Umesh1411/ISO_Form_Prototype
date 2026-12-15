@@ -1,0 +1,468 @@
+{
+  "departments": [
+    {
+      "id": "mechanical",
+      "name": "Mechanical Maintenance",
+      "code": "MECH",
+      "description": "Mechanical maintenance call registration, pending/completed call registers, and AMC contract records (FF 553 – FF 556).",
+      "icon": "Wrench",
+      "active": true
+    },
+    {
+      "id": "civil",
+      "name": "Civil Maintenance Housekeeping",
+      "code": "CIVIL",
+      "description": "Civil repair requisitions, completion certificates, housekeeping requests, and daily campus cleaning logs (FF 401 – FF 405).",
+      "icon": "Building",
+      "active": true
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical Maintenance",
+      "code": "ELEC",
+      "description": "Electrical maintenance calls, UPS load/new connection requests, DG diesel logs, wiring requisitions, and AMC records (FF 551 – FF 571).",
+      "icon": "Zap",
+      "active": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "ff-553",
+      "department_id": "mechanical",
+      "department": "Mechanical Maintenance",
+      "form_number": "FF 553",
+      "title": "Register A Mechanical Maintenance Call",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Call Registration",
+      "description": "Official form to register a mechanical maintenance complaint call with applicant, room, and problem details.",
+      "template_filename": "FF_553_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "department": "Mechanical Maintenance",
+        "name": "Prof. Umesh Shinde",
+        "room_no": "Room 1201 (Machine Shop)",
+        "ext_mobile": "Ext. 3421 / 9822011111",
+        "email": "umesh.shinde@vit.edu",
+        "problem_description": "Lathe machine #4 spindle vibration and excessive lubrication oil leak observed during practical session."
+      }
+    },
+    {
+      "id": "ff-554",
+      "department_id": "mechanical",
+      "department": "Mechanical Maintenance",
+      "form_number": "FF 554",
+      "title": "List of Incomplete and Pending Mechanical Maintenance Calls",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Pending Calls Register",
+      "description": "List of incomplete and pending mechanical maintenance calls downloaded from intranet.",
+      "template_filename": "FF_554_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "records": [
+          { "sr_no": 1, "call_no": "CALL-554-101", "name": "Prof. A. R. Patil", "department": "Mechanical", "room_no": "1204", "ext_mobile": "3425", "problem_description": "CNC wire cut EDM pump seal leakage", "call_date": "18/10/2026", "call_time": "10:30 AM", "action_status": "Awaiting OEM seal", "feedback": "Pending spares" },
+          { "sr_no": 2, "call_no": "CALL-554-102", "name": "Dr. S. K. Kulkarni", "department": "Mechanical", "room_no": "WS-1", "ext_mobile": "3421", "problem_description": "Radial drill clamping lever stiff", "call_date": "20/10/2026", "call_time": "02:15 PM", "action_status": "Disassembled & cleaned", "feedback": "Awaiting O-rings" },
+          { "sr_no": 3, "call_no": "CALL-554-103", "name": "Prof. V. B. Joshi", "department": "Heat Power", "room_no": "1102", "ext_mobile": "3442", "problem_description": "Boiler feed pump motor heating", "call_date": "22/10/2026", "call_time": "11:45 AM", "action_status": "Requisition raised", "feedback": "Vendor visit Fri" }
+        ]
+      }
+    },
+    {
+      "id": "ff-555",
+      "department_id": "mechanical",
+      "department": "Mechanical Maintenance",
+      "form_number": "FF 555",
+      "title": "List of Complete Mechanical Maintenance Calls",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Completed Calls Register",
+      "description": "List of complete mechanical maintenance calls downloaded from intranet with action detail and feedback.",
+      "template_filename": "FF_555_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "records": [
+          { "sr_no": 1, "call_no": "CALL-555-201", "name": "Dr. M. N. Deshmukh", "department": "Production", "room_no": "1302", "ext_mobile": "3430", "problem_description": "Surface grinder lead screw backlash", "call_date": "10/10/2026", "call_time": "09:00 AM", "action_detail": "Brass shim replaced & greased", "feedback": "Verified OK" },
+          { "sr_no": 2, "call_no": "CALL-555-202", "name": "Prof. P. H. Kadam", "department": "CAD Lab", "room_no": "1108", "ext_mobile": "3512", "problem_description": "3D printer nozzle clogging", "call_date": "12/10/2026", "call_time": "01:30 PM", "action_detail": "Ultrasonic clean & PTFE tube replaced", "feedback": "Test print OK" },
+          { "sr_no": 3, "call_no": "CALL-555-203", "name": "Mr. D. S. More", "department": "Workshop", "room_no": "Weld Shop", "ext_mobile": "3520", "problem_description": "TIG regulator gas leak", "call_date": "15/10/2026", "call_time": "03:00 PM", "action_detail": "Diaphragm replaced & leak tested", "feedback": "Safe for lab" }
+        ]
+      }
+    },
+    {
+      "id": "ff-556",
+      "department_id": "mechanical",
+      "department": "Mechanical Maintenance",
+      "form_number": "FF 556",
+      "title": "AMC Records",
+      "revision_info": "Issue 01 : Rev No. 0 : Dt. 01/08/22",
+      "category": "AMC Register",
+      "description": "Record of Annual Maintenance Contracts made during the financial year for mechanical machinery & labs.",
+      "template_filename": "FF_556_0.docx",
+      "orientation": "landscape",
+      "has_hierarchy": false,
+      "content": {
+        "financial_year": "2026-2027",
+        "records": [
+          { "sr_no": 1, "equipment_name": "CNC Vertical Machining Center (VMC 600)", "amc_party": "M/s Jyoti CNC Automation Ltd., GIDC Pune, Ph: 020-27124500, Contact: Mr. Rajesh Shinde", "amc_amount": "Rs. 85,000/-", "duration_from_to": "01/04/2026 to 31/03/2027", "payment_mode_cheque_dated": "Cheque No. 450122 Dt. 15/04/2026", "remarks": "4 quarterly preventive visits + unlimited breakdown calls." },
+          { "sr_no": 2, "equipment_name": "Coordinate Measuring Machine (CMM Mitutoyo)", "amc_party": "M/s Mitutoyo South Asia Pvt. Ltd., Baner Pune, Ph: 020-66038000, Contact: Mr. Anil Mehta", "amc_amount": "Rs. 1,20,000/-", "duration_from_to": "01/05/2026 to 30/04/2027", "payment_mode_cheque_dated": "RTGS UTR9821345 Dt. 28/04/2026", "remarks": "Annual ISO laser calibration included." },
+          { "sr_no": 3, "equipment_name": "Air Compressor 15 HP Screw Type (Elgi)", "amc_party": "M/s Elgi Equipments Service Center, Bhosari Pune, Ph: 020-27471200, Contact: Mr. Sunil Pawar", "amc_amount": "Rs. 42,000/-", "duration_from_to": "01/06/2026 to 31/05/2027", "payment_mode_cheque_dated": "Cheque No. 450890 Dt. 05/06/2026", "remarks": "Monthly oil filter & separator maintenance." }
+        ]
+      }
+    },
+    {
+      "id": "ff-401",
+      "department_id": "civil",
+      "department": "Civil Maintenance Housekeeping",
+      "form_number": "FF 401",
+      "title": "Requisition for Civil - Repair/Maintenance & New Work",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Civil Work Requisition",
+      "description": "Hierarchical requisition for painting, carpentry, fabrication, or civil repair/new work.",
+      "template_filename": "FF_401_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "HOD_REVIEW",
+        "proposing_department": "Civil Maintenance Housekeeping",
+        "contact_person": "Prof. Umesh Shinde",
+        "extension_no": "3120",
+        "building": "Building 2",
+        "floor": "2nd Floor",
+        "room_lab": "Room 2204 (Environmental Lab)",
+        "date": "25/10/2026",
+        "signature_contact": "Prof. Umesh Shinde",
+        "remarks_hod": "Verified on site. Necessary for lab safety before university practical inspection.",
+        "date_hod": "25/10/2026",
+        "signature_hod": "Dr. V. S. Deshpande",
+        "hod_name": "Dr. V. S. Deshpande",
+        "received_on": "26/10/2026",
+        "inward_number": "CIVIL-2026-088",
+        "comments_hod_civil": "Inspected by civil supervisor. Material requisition initiated.",
+        "signature_hod_civil": "Dr. V. S. Deshpande (HOD Civil)",
+        "director_approval": "Sanctioned under annual campus maintenance head. Target completion: 7 days.",
+        "date_director": "26/10/2026",
+        "director_name": "Dr. Rajesh Jalnekar",
+        "signature_director": "Dr. Rajesh Jalnekar (Director VIT)"
+      }
+    },
+    {
+      "id": "ff-402",
+      "department_id": "civil",
+      "department": "Civil Maintenance Housekeeping",
+      "form_number": "FF 402",
+      "title": "Completion Certificate for Civil Work.",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 05/02/26",
+      "category": "Work Completion Certificate",
+      "description": "Completion and quality verification certificate signed by BRACT, work coordinator, and concerned department.",
+      "template_filename": "FF_402_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "COORDINATOR_REVIEW",
+        "inward_number": "CC-CIVIL-2026-042",
+        "department_executed": "Civil Maintenance Housekeeping",
+        "building": "Block A",
+        "floor": "2nd Floor",
+        "room_lab": "Corridor & Toilets",
+        "brief_description": "Plumbing overhaul, drain line replacement, and anti-skid ceramic tiling completed satisfactorily.",
+        "date_approval": "10/10/2026",
+        "date_commencement": "14/10/2026",
+        "date_completion": "22/10/2026",
+        "signature_bract": "Er. Sandeep Patil",
+        "name_bract": "Er. Sandeep Patil (BRACT Representative)",
+        "signature_coordinator": "Prof. Umesh Shinde",
+        "name_coordinator": "Prof. Umesh Shinde (Work Coordinator)",
+        "signature_staff": "Dr. V. S. Deshpande",
+        "name_staff": "Dr. V. S. Deshpande (HOD / Concerned Dept)"
+      }
+    },
+    {
+      "id": "ff-403",
+      "department_id": "civil",
+      "department": "Civil Maintenance Housekeeping",
+      "form_number": "FF 403",
+      "title": "Requisition for Housekeeping",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 05/02/26",
+      "category": "Housekeeping Requisition",
+      "description": "Hierarchical requisition for cleaning, water cooler/tank maintenance, and campus sanitation work.",
+      "template_filename": "FF_403_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "HOD_REVIEW",
+        "proposing_department": "Civil Maintenance Housekeeping",
+        "contact_person": "Prof. Umesh Shinde",
+        "extension_no": "3140",
+        "building": "Main Building",
+        "floor": "Ground Floor",
+        "room_number": "Auditorium & Seminar Halls",
+        "date": "26/10/2026",
+        "signature_contact": "Prof. Umesh Shinde",
+        "remarks_hod": "Special cleaning drive for upcoming national conference.",
+        "date_hod": "26/10/2026",
+        "signature_hod": "Dr. V. S. Deshpande",
+        "hod_name": "Dr. V. S. Deshpande",
+        "received_on": "26/10/2026",
+        "inward_number": "HK-2026-114",
+        "comments_hod_civil": "Housekeeping supervisor deployed with automated floor scrubbers.",
+        "signature_hod_civil": "Dr. V. S. Deshpande (HOD Civil)",
+        "director_approval": "Approved as special event requisition.",
+        "date_director": "27/10/2026",
+        "director_name": "Dr. Rajesh Jalnekar",
+        "signature_director": "Dr. Rajesh Jalnekar (Director VIT)"
+      }
+    },
+    {
+      "id": "ff-404",
+      "department_id": "civil",
+      "department": "Civil Maintenance Housekeeping",
+      "form_number": "FF 404",
+      "title": "List of Incomplete and Pending Civil - Repair/Maintenance & New Work request",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/12/22",
+      "category": "Pending Civil Register",
+      "description": "Monthly register of incomplete and pending civil maintenance work carried forward.",
+      "template_filename": "FF_404_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "records": [
+          { "sr_no": 1, "name": "Dr. A. V. Kulkarni", "department": "Civil Engg", "room_no": "Room 2201", "civil_work": "Terrace waterproofing and rainwater downpipe replacement", "requisition_date": "12/10/2026", "action_status": "Inspection done; chemical sealant ordered" },
+          { "sr_no": 2, "name": "Prof. S. D. Joshi", "department": "Architecture", "room_no": "Studio 3", "civil_work": "Drafting table acrylic sheet replacement", "requisition_date": "16/10/2026", "action_status": "Carpentry in progress; 8/15 done" },
+          { "sr_no": 3, "name": "Dr. P. N. More", "department": "Env. Lab", "room_no": "Room 2108", "civil_work": "Fume hood exhaust duct masonry sealing", "requisition_date": "20/10/2026", "action_status": "Awaiting silicone sealant delivery" }
+        ]
+      }
+    },
+    {
+      "id": "ff-405",
+      "department_id": "civil",
+      "department": "Civil Maintenance Housekeeping",
+      "form_number": "FF 405",
+      "title": "Cleaning record of College campus",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 05/02/26",
+      "category": "Campus Cleaning Register",
+      "description": "Daily campus area cleaning checklist and inspection register for Campus Manager.",
+      "template_filename": "FF_405_0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "campus_manager": "Mr. Dilip Mane (Campus Facilities Manager)",
+        "month_year": "October 2026",
+        "records": [
+          { "sr_no": 1, "area": "Main Administrative Building Foyer & Reception", "time_1": "07:30 AM (Done)", "time_2": "01:00 PM (Done)", "time_3": "05:30 PM (Done)" },
+          { "sr_no": 2, "area": "Central Library & Reading Halls (Ground & 1st Floor)", "time_1": "08:00 AM (Done)", "time_2": "02:00 PM (Done)", "time_3": "06:00 PM (Done)" },
+          { "sr_no": 3, "area": "Mechanical & Civil Engineering Corridors", "time_1": "07:45 AM (Done)", "time_2": "01:30 PM (Done)", "time_3": "05:00 PM (Done)" },
+          { "sr_no": 4, "area": "Foundry, Smithy & Machine Workshops", "time_1": "08:30 AM (Done)", "time_2": "02:15 PM (Done)", "time_3": "05:45 PM (Done)" },
+          { "sr_no": 5, "area": "Campus Canteen & Dining Area", "time_1": "07:00 AM (Done)", "time_2": "11:30 AM (Done)", "time_3": "03:30 PM (Done)" }
+        ]
+      }
+    },
+    {
+      "id": "ff-551",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 551",
+      "title": "Register An Electrical Maintenance Call",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Call Registration",
+      "description": "Official form to register an electrical maintenance complaint call with room and fault details.",
+      "template_filename": "FF_551__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "department": "Electrical Maintenance",
+        "name": "Prof. Umesh Shinde",
+        "room_no": "Room 3104 (Power Electronics Lab)",
+        "ext_mobile": "Ext. 3612 / 9822099887",
+        "email": "umesh.shinde@vit.edu",
+        "problem_description": "Three-phase distribution MCB tripping on bench #3 whenever variac load exceeds 10A."
+      }
+    },
+    {
+      "id": "ff-552",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 552",
+      "title": "List of Incomplete and Pending Calls",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Pending Calls Register",
+      "description": "Intranet register of incomplete and pending electrical calls with technician allotment status.",
+      "template_filename": "FF_552__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "records": [
+          { "call_no": "EL-552-01", "allotted_to": "Mr. R. Pawar", "name": "Prof. K. Joshi", "department": "CSE", "room_no": "Lab 402", "ext_mobile": "3210", "problem_description": "UPS battery bank low backup alarm", "call_date": "22/10/2026", "call_time": "10:15 AM", "action_status": "Testing cell voltages" },
+          { "call_no": "EL-552-02", "allotted_to": "Mr. S. Kadam", "name": "Dr. N. Kulkarni", "department": "E&TC", "room_no": "3205", "ext_mobile": "3345", "problem_description": "AC 3-phase starter contactor chatter", "call_date": "24/10/2026", "call_time": "03:00 PM", "action_status": "Spares ordered" }
+        ]
+      }
+    },
+    {
+      "id": "ff-558",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 558",
+      "title": "Information for Load on UPS.",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "UPS Load Declaration",
+      "description": "Annual departmental declaration of computers and printers connected to UPS supply.",
+      "template_filename": "FF_558__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": false,
+      "content": {
+        "date": "25/10/2026",
+        "academic_year": "2026-27",
+        "department": "Computer Science & Engineering (Data Science)",
+        "records": [
+          { "room_no": "Lab 4101", "computers": "35", "printers": "2" },
+          { "room_no": "Lab 4102", "computers": "32", "printers": "1" },
+          { "room_no": "Faculty Room 4105", "computers": "12", "printers": "2" }
+        ]
+      }
+    },
+    {
+      "id": "ff-560",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 560",
+      "title": "Requirement of new UPS connection",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "UPS Connection Request",
+      "description": "Application for new UPS supply connection with electrical maintenance section review.",
+      "template_filename": "FF_560__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "HOD_REVIEW",
+        "date": "25/10/2026",
+        "staff_name": "Prof. Umesh Shinde",
+        "room_no": "Room 4108",
+        "phone_number": "9822011111",
+        "load_description": "15 Desktop Workstations (350W each), 1 Laser Network Printer (600W), and 2 Managed Switches for AI/ML Research Lab.",
+        "remarks_electrical": "Feasible from 30 kVA UPS Feeder-B; 16A MCB & 4 sq.mm wiring approved."
+      }
+    },
+    {
+      "id": "ff-565",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 565",
+      "title": "Diesel Requisition Form for DG sets",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "DG Diesel Requisition",
+      "description": "Hierarchical diesel requisition submitted to The Registrar via Generator In-charge and HOD Electrical.",
+      "template_filename": "FF_565__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "HOD_REVIEW",
+        "requisition_date": "24/10/2026",
+        "approval_date": "25/10/2026",
+        "signature_generator_incharge": "Mr. V. R. Bhosale",
+        "signature_hod_electrical": "Dr. S. M. Shinde (HOD Electrical)",
+        "signature_registrar": "Registrar, VIT Pune",
+        "records": [
+          { "quantity_demanded": "400 Liters", "target_date": "27/10/2026", "quantity_received": "400 Liters", "delivery_date": "27/10/2026", "remarks": "For 200 KVA DG-1 & DG-2 reserve tank" }
+        ]
+      }
+    },
+    {
+      "id": "ff-568",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 568",
+      "title": "Complete record of DG usage DG wise",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "DG Usage Log",
+      "description": "Landscape generator-wise operational runtime, kWh meter, and operator sign-off matrix.",
+      "template_filename": "FF_568__0.docx",
+      "orientation": "landscape",
+      "has_hierarchy": false,
+      "content": {
+        "generator_rating": "200 Kva",
+        "entries": [
+          { "date": "24/10/26", "operator_on": "R. Pawar", "gen_on_timing": "10:15 AM", "kwh_on": "14520", "run_hours_on": "312.5", "operator_off": "R. Pawar", "gen_off_timing": "11:45 AM", "kwh_off": "14685", "run_hours_off": "314.0", "reason": "MSEB Feeder Fault", "remark": "Normal run" },
+          { "date": "26/10/26", "operator_on": "S. Kadam", "gen_on_timing": "02:30 PM", "kwh_on": "14685", "run_hours_on": "314.0", "operator_off": "S. Kadam", "gen_off_timing": "03:00 PM", "kwh_off": "14730", "run_hours_off": "314.5", "reason": "Scheduled Test", "remark": "Battery OK" },
+          { "date": "", "operator_on": "", "gen_on_timing": "", "kwh_on": "", "run_hours_on": "", "operator_off": "", "gen_off_timing": "", "kwh_off": "", "run_hours_off": "", "reason": "", "remark": "" },
+          { "date": "", "operator_on": "", "gen_on_timing": "", "kwh_on": "", "run_hours_on": "", "operator_off": "", "gen_off_timing": "", "kwh_off": "", "run_hours_off": "", "reason": "", "remark": "" },
+          { "date": "", "operator_on": "", "gen_on_timing": "", "kwh_on": "", "run_hours_on": "", "operator_off": "", "gen_off_timing": "", "kwh_off": "", "run_hours_off": "", "reason": "", "remark": "" },
+          { "date": "", "operator_on": "", "gen_on_timing": "", "kwh_on": "", "run_hours_on": "", "operator_off": "", "gen_off_timing": "", "kwh_off": "", "run_hours_off": "", "reason": "", "remark": "" }
+        ]
+      }
+    },
+    {
+      "id": "ff-569",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 569",
+      "title": "AMC Records",
+      "revision_info": "Issue 01 : Rev No. 0 : Dt. 16/03/16",
+      "category": "Electrical AMC Register",
+      "description": "Record of Annual Maintenance Contracts for HT substation, transformers, UPS, and DG sets.",
+      "template_filename": "FF_569__0.docx",
+      "orientation": "landscape",
+      "has_hierarchy": false,
+      "content": {
+        "financial_year": "2026-2027",
+        "records": [
+          { "sr_no": 1, "equipment_name": "200 KVA Kirloskar DG Sets (2 Nos.)", "amc_party": "M/s Kirloskar Oil Engines Service, Pune, Ph: 020-25810341", "amc_amount": "Rs. 64,000/-", "duration_from_to": "01/04/2026 to 31/03/2027", "payment_mode_cheque_dated": "Cheque No. 512044 Dt. 10/04/2026", "remarks": "Quarterly oil, filter & load bank checks." },
+          { "sr_no": 2, "equipment_name": "60 KVA Online UPS Systems (Building 1 & 2)", "amc_party": "M/s Emerson Network Power India, Pune, Ph: 020-66012000", "amc_amount": "Rs. 92,000/-", "duration_from_to": "01/05/2026 to 30/04/2027", "payment_mode_cheque_dated": "NEFT Ref: NEFT77412 Dt. 04/05/2026", "remarks": "Comprehensive excluding batteries." }
+        ]
+      }
+    },
+    {
+      "id": "ff-570",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 570",
+      "title": "Record of filling of Diesel in the DG sets",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "Diesel Filling Register",
+      "description": "Landscape log of diesel refilling quantities across DG1 (200 KVA) and main storage tank.",
+      "template_filename": "FF_570__0.docx",
+      "orientation": "landscape",
+      "has_hierarchy": false,
+      "content": {
+        "records": [
+          { "sr_no": 1, "date": "12/10/2026", "liters": "150 L", "dg1": "100 L", "storage_tank": "50 L", "signature": "Mr. V. R. Bhosale" },
+          { "sr_no": 2, "date": "27/10/2026", "liters": "250 L", "dg1": "150 L", "storage_tank": "100 L", "signature": "Mr. V. R. Bhosale" }
+        ]
+      }
+    },
+    {
+      "id": "ff-571",
+      "department_id": "electrical",
+      "department": "Electrical Maintenance",
+      "form_number": "FF 571",
+      "title": "Requisition for New Electrical Wiring",
+      "revision_info": "Issue 01 : Rev No. 00 : Dt. 01/08/22",
+      "category": "New Wiring Requisition",
+      "description": "Hierarchical requisition (N.E.W.) for new electrical wiring with cost estimate and Director sanction.",
+      "template_filename": "FF_571__0.docx",
+      "orientation": "portrait",
+      "has_hierarchy": true,
+      "content": {
+        "workflow_stage": "HOD_REVIEW",
+        "department": "Computer",
+        "building": "Building 1",
+        "room_no": "Lab 1304",
+        "date_requisition": "25/10/2026",
+        "contact_person": "Prof. Umesh Shinde",
+        "intercom": "3410",
+        "mobile": "9822011111",
+        "records": [
+          { "sr_no": 1, "details": "12 Nos. 6A/16A combined power sockets with 2.5 sq.mm FRLS copper cabling and 32A DP MCB." },
+          { "sr_no": 2, "details": "2 Nos. 4-way PVC raceway trunking runs along east lab wall." }
+        ],
+        "total_expenses": "Rs. 14,500/- (Approx.)",
+        "recommended_status": "Recommended",
+        "comments_electrical": "Load balanced on R-Y-B sub-distribution board; material available in electrical store.",
+        "signature_contact": "Prof. Umesh Shinde",
+        "date_contact": "25/10/2026",
+        "signature_hod": "Dr. S. M. Shinde (HOD)",
+        "date_hod": "26/10/2026",
+        "signature_completion": "Verified & Energized - Prof. Umesh Shinde",
+        "director_approval": "Sanctioned — Dr. Rajesh Jalnekar (Director VIT)",
+        "date_director": "26/10/2026"
+      }
+    }
+  ]
+}

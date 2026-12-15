@@ -1,0 +1,34 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: educampus-iso-grails
+  datasource:
+    url: jdbc:h2:mem:educampus_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+# Production MySQL Profile:
+# spring:
+#   config:
+#     activate:
+#       on-profile: mysql
+#   datasource:
+#     url: jdbc:mysql://localhost:3306/educampus_iso?createDatabaseIfNotExist=true&useSSL=false
+#     username: root
+#     password: 
+#     driver-class-name: com.mysql.cj.jdbc.Driver
+#   jpa:
+#     database-platform: org.hibernate.dialect.MySQLDialect
+
+educampus:
+  institution: "Vishwakarma Institute of Technology, Pune"
+  mode: "DEMO_STANDALONE"
+  active-department: "mechanical"
+  demo-faculty: "Prof. Umesh Shinde"

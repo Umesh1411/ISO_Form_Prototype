@@ -1,0 +1,30 @@
+{
+  "name": "educampus-iso-backend",
+  "version": "1.0.0",
+  "description": "Backend API for EduCampus ISO Forms Prototype (Mechanical Department)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "docx": "^8.5.0",
+    "docxtemplater": "^3.50.0",
+    "express": "^4.21.0",
+    "mysql2": "^3.11.3",
+    "nodemailer": "^6.9.15",
+    "pdfkit": "^0.15.0",
+    "pdfkit-table": "^0.1.99",
+    "pizzip": "^3.1.7",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

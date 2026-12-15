@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+backend/data/*.json
+!backend/data/.gitkeep
+backend-grails/build/
+backend-grails/.gradle/
+backend-grails/bin/
+.github/modernize/

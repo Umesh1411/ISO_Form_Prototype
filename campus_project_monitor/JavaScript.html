@@ -1,0 +1,298 @@
+<script>
+'use strict';
+
+const AppState = { user: null, permissions: {}, statuses: [], projectTypes: [], priorities: [], updateTypes: [], users: [], campuses: [], dashboard: {}, projects: [], admin: null, activeView: 'dashboard', projectQuickFilter: '' };
+const $ = id => document.getElementById(id);
+
+window.addEventListener('load', () => {
+  bindNavigation();
+  bindForms();
+  bindFilters();
+  google.script.run
+    .withSuccessHandler(data => { hideLoading(); initializeApp(data); })
+    .withFailureHandler(showFatalError)
+    .getInitialData();
+});
+
+function hideLoading() { const el = $('loading'); if (el) el.classList.add('hidden'); }
+function showFatalError(err) {
+  hideLoading();
+  const el = $('authError');
+  el.textContent = errorMessage(err);
+  el.classList.remove('hidden');
+  $('appShell')?.classList.add('hidden');
+}
+function errorMessage(err) { return (err && err.message) ? err.message : String(err || 'An unexpected error occurred.'); }
+function showToast(message, isError = false) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = message; el.classList.toggle('error', isError); el.classList.remove('hidden');
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(() => el.classList.add('hidden'), 4200);
+}
+function setMessage(id, message, isError = false) {
+  const el = $(id); if (!el) return;
+  el.textContent = message; el.classList.toggle('error', isError);
+}
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function initializeApp(data) {
+  Object.assign(AppState, data || {});
+  $('appShell').classList.remove('hidden');
+  $('userName').textContent = AppState.user.name;
+  $('userRole').textContent = AppState.user.role;
+  $('userEmail').textContent = AppState.user.email;
+  $('userAvatar').textContent = (AppState.user.name || 'U').trim().charAt(0).toUpperCase();
+  document.querySelectorAll('.create-only').forEach(el => el.classList.toggle('hidden', !AppState.permissions.canCreateProject));
+  document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !AppState.permissions.canManageUsers));
+  populateSelect('createProjectType', AppState.projectTypes, 'Select project type');
+  populateSelect('createPriority', AppState.priorities, 'Select priority');
+  populateSelect('createCampus', AppState.campuses.map(c => ({value:c.name,label:c.name})), 'Select campus');
+  populateSelect('assigneeSelect', AppState.users.map(u => ({value:u.email,label:u.name})), 'Select assignee');
+  populateSelect('updateTypeSelect', AppState.updateTypes, 'Select update type');
+  populateSelect('updateStatusSelect', AppState.statuses, 'Select status');
+  populateSelect('statusFilter', AppState.statuses, 'All statuses', true);
+  populateSelect('typeFilter', AppState.projectTypes, 'All project types', true);
+  populateSelect('campusFilter', AppState.campuses.map(c => ({value:c.name,label:c.name})), 'All campuses', true);
+  populateSelect('dashboardCampus', AppState.campuses.map(c => ({value:c.name,label:c.name})), 'All campuses', true);
+  populateSelect('dashboardStatus', AppState.statuses, 'All statuses', true);
+  populateSelect('dashboardType', AppState.projectTypes, 'All project types', true);
+  populateSelect('userRoleSelect', ['Administrator','Project Creator','Team Member'], 'Select role');
+  refreshProjectSelect();
+  renderDashboard(); renderProjects();
+  if (AppState.permissions.canManageUsers) loadAdminData();
+  updateSelectedProjectCard();
+}
+function populateSelect(id, items, placeholder, keepAll = false) {
+  const select = $(id); if (!select) return;
+  const current = select.value;
+  select.innerHTML = '';
+  const first = document.createElement('option'); first.value = ''; first.textContent = placeholder; select.appendChild(first);
+  items.forEach(item => {
+    const option = document.createElement('option');
+    if (typeof item === 'string') { option.value = item; option.textContent = item; }
+    else { option.value = item.value ?? item.email ?? item.name ?? ''; option.textContent = item.label ?? item.name ?? item.email ?? ''; }
+    select.appendChild(option);
+  });
+  if (current && [...select.options].some(o => o.value === current)) select.value = current;
+}
+function bindNavigation() {
+  document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
+  document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.go)));
+  document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeModal));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+function showView(view) {
+  if (view === 'create' && !AppState.permissions.canCreateProject) return showToast('You do not have permission to create projects.', true);
+  if (view === 'admin' && !AppState.permissions.canManageUsers) return showToast('Administrator access is required.', true);
+  AppState.activeView = view;
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('hidden', el.id !== `view-${view}`));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
+  const titles = {dashboard:'Dashboard',projects:'All Projects',create:'Create Project',update:'Project Update',admin:'Administration'};
+  $('pageTitle').textContent = titles[view] || 'Campus Projects';
+  if (view === 'projects') renderProjects();
+  if (view === 'admin' && !AppState.admin) loadAdminData();
+}
+function bindForms() {
+  $('createForm').addEventListener('submit', submitCreateProject);
+  $('updateForm').addEventListener('submit', submitUpdate);
+  $('userForm').addEventListener('submit', submitUser);
+  $('updateProjectSelect').addEventListener('change', updateSelectedProjectCard);
+  $('photoInput').addEventListener('change', renderPhotoPreviews);
+  const zone = $('dropZone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('dragover');
+    const dt = new DataTransfer(); [...e.dataTransfer.files].forEach(f => dt.items.add(f));
+    $('photoInput').files = dt.files; renderPhotoPreviews();
+  });
+}
+function bindFilters() {
+  ['projectSearch','statusFilter','typeFilter','campusFilter'].forEach(id => $(id).addEventListener(id === 'projectSearch' ? 'input' : 'change', () => { AppState.projectQuickFilter=''; renderProjects(); }));
+  ['dashboardCampus','dashboardStatus','dashboardType'].forEach(id => $(id).addEventListener('change', renderDashboard));
+  $('dashboardSearch').addEventListener('input', renderDashboard);
+  $('resetDashboardFilters').addEventListener('click', () => { $('dashboardCampus').value=''; $('dashboardStatus').value=''; $('dashboardType').value=''; $('dashboardSearch').value=''; renderDashboard(); });
+}
+function submitCreateProject(event) {
+  event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+  const payload = Object.fromEntries(new FormData(form).entries());
+  setMessage('createMessage','Creating project…'); button.disabled = true;
+  google.script.run.withSuccessHandler(result => {
+    button.disabled = false; setMessage('createMessage', `${result.message} ID: ${result.projectId}`);
+    form.reset(); showToast(`${result.projectId} created successfully.`); refreshAllData(() => showView('projects'));
+  }).withFailureHandler(err => { button.disabled = false; setMessage('createMessage',errorMessage(err),true); }).createProject(payload);
+}
+async function submitUpdate(event) {
+  event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+  const files = [...$('photoInput').files];
+  if (!files.length) return setMessage('updateMessage','At least one photograph is required.',true);
+  if (files.length > 8) return setMessage('updateMessage','You can upload up to 8 photos per update.',true);
+  const allowed = ['image/jpeg','image/png','image/webp'];
+  if (files.some(f => !allowed.includes(f.type))) return setMessage('updateMessage','Only JPG, PNG, and WebP photos are allowed.',true);
+  if (files.some(f => f.size > 5 * 1024 * 1024)) return setMessage('updateMessage','Each photo must be 5 MB or smaller.',true);
+  if (files.reduce((sum,f)=>sum+f.size,0) > 15 * 1024 * 1024) return setMessage('updateMessage','Combined photo size must be 15 MB or less.',true);
+  button.disabled = true; setMessage('updateMessage','Preparing photographs…');
+  try {
+    const photos = await Promise.all(files.map(fileToPayload));
+    const payload = Object.fromEntries(new FormData(form).entries()); payload.stageProgress = Number(payload.stageProgress); payload.overallProgress = Number(payload.overallProgress); payload.photos = photos;
+    setMessage('updateMessage','Submitting update and uploading photos…');
+    google.script.run.withSuccessHandler(result => {
+      button.disabled = false; setMessage('updateMessage',`${result.message} ID: ${result.updateId}`);
+      form.reset(); $('photoPreview').innerHTML = ''; if ($('photoSelectionSummary')) $('photoSelectionSummary').textContent = 'No photographs selected yet.'; refreshAllData(); showToast('Project update submitted successfully.');
+    }).withFailureHandler(err => { button.disabled = false; setMessage('updateMessage',errorMessage(err),true); }).submitProjectUpdate(payload);
+  } catch (err) { button.disabled = false; setMessage('updateMessage',errorMessage(err),true); }
+}
+function fileToPayload(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader(); reader.onload = () => resolve({name:file.name,mimeType:file.type,data:reader.result});
+    reader.onerror = () => reject(new Error(`Could not read ${file.name}.`)); reader.readAsDataURL(file);
+  });
+}
+function renderPhotoPreviews() {
+  const files = [...$('photoInput').files]; const target = $('photoPreview'); target.innerHTML = '';
+  const summary = $('photoSelectionSummary');
+  if (summary) summary.textContent = files.length ? `${files.length} photograph${files.length === 1 ? '' : 's'} selected · ${(files.reduce((sum, f) => sum + f.size, 0) / 1024 / 1024).toFixed(2)} MB total` : 'No photographs selected yet.';
+  files.forEach(file => {
+    const card = document.createElement('div'); card.className = 'photo-item';
+    const img = document.createElement('img'); img.className = 'photo-thumb'; img.alt = `Preview of ${file.name}`; img.src = URL.createObjectURL(file);
+    const label = document.createElement('small'); label.textContent = `${file.name} · ${(file.size/1024/1024).toFixed(2)} MB`;
+    card.append(img,label); target.appendChild(card);
+  });
+}
+function refreshProjectSelect() {
+  const select = $('updateProjectSelect'); if (!select) return;
+  const previous = select.value; select.innerHTML = '<option value="">Select a project…</option>';
+  AppState.projects.forEach(p => { const opt = document.createElement('option'); opt.value = p.id; opt.textContent = `${p.id} — ${p.title}`; select.appendChild(opt); });
+  if (AppState.projects.some(p=>p.id===previous)) select.value = previous;
+}
+function updateSelectedProjectCard() {
+  const p = AppState.projects.find(x => x.id === $('updateProjectSelect').value); const card = $('selectedProjectCard');
+  if (!p) { card.classList.add('hidden'); card.innerHTML=''; return; }
+  card.classList.remove('hidden'); card.innerHTML = `<strong>${escapeHtml(p.title)}</strong><div class="detail-grid"><span>Campus: ${escapeHtml(p.campus)}</span><span>Status: ${escapeHtml(p.status)}</span><span>Overall progress: ${p.progress}%</span><span>Deadline: ${escapeHtml(p.deadline || 'Not set')}</span></div>`;
+}
+function dashboardFilteredProjects() {
+  const campus = $('dashboardCampus')?.value || '';
+  const status = $('dashboardStatus')?.value || '';
+  const type = $('dashboardType')?.value || '';
+  const q = ($('dashboardSearch')?.value || '').trim().toLowerCase();
+  return AppState.projects.filter(p =>
+    (!campus || p.campus === campus) && (!status || p.status === status) && (!type || p.type === type) &&
+    (!q || [p.id,p.title,p.location,p.campus,p.assignedTo,p.description,p.createdBy].some(v => String(v || '').toLowerCase().includes(q)))
+  );
+}
+function isDueSoon(p) {
+  if (!p.deadline || ['Completed','Cancelled'].includes(p.status)) return false;
+  const parts = String(p.deadline).split('-').map(Number);
+  if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+  const due = Date.UTC(parts[0], parts[1]-1, parts[2]);
+  const now = new Date(); const today = Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  return due >= today && due <= today + 7*86400000;
+}
+function renderDashboard() {
+  const projects = dashboardFilteredProjects();
+  const active = projects.filter(p => !['Completed','Cancelled'].includes(p.status));
+  const counts = {
+    total: projects.length,
+    inProgress: projects.filter(p => p.status === 'In Progress').length,
+    overdue: active.filter(p => p.overdue).length,
+    completed: projects.filter(p => p.status === 'Completed').length,
+    newProjects: projects.filter(p => p.type === 'New Project').length,
+    maintenance: projects.filter(p => p.type === 'Maintenance').length,
+    notStarted: projects.filter(p => p.status === 'Not Started').length,
+    dueSoon: active.filter(isDueSoon).length
+  };
+  const metrics = [
+    ['Total projects',counts.total,'All matching projects','all'],
+    ['In progress',counts.inProgress,'Currently underway','status:In Progress'],
+    ['Overdue',counts.overdue,'Past deadline and not complete','overdue'],
+    ['Completed',counts.completed,'Marked complete','status:Completed'],
+    ['New projects',counts.newProjects,'New infrastructure work','type:New Project'],
+    ['Maintenance',counts.maintenance,'Maintenance projects','type:Maintenance'],
+    ['Not started',counts.notStarted,'Awaiting commencement','status:Not Started'],
+    ['Due soon',counts.dueSoon,'Deadline within 7 days','dueSoon']
+  ];
+  $('metrics').innerHTML = metrics.map(([label,value,desc,filter]) => `<button type="button" class="metric-card" data-metric-filter="${escapeHtml(filter)}" aria-label="Filter projects: ${escapeHtml(label)}"><span class="metric-label">${escapeHtml(label)} <span class="metric-arrow">↗</span></span><strong>${Number(value)||0}</strong><small>${escapeHtml(desc)}</small></button>`).join('');
+  $('metrics').querySelectorAll('[data-metric-filter]').forEach(el => el.addEventListener('click', () => applyMetricFilter(el.dataset.metricFilter)));
+  const campus = $('dashboardCampus').value;
+  const summary = AppState.statuses.map(status => ({status,count:projects.filter(p=>p.status===status).length}));
+  $('dashboardStatusSummary').innerHTML = summary.map(x => `<button type="button" class="status-summary-item" data-summary-status="${escapeHtml(x.status)}"><span class="status-pill ${escapeHtml(x.status.toLowerCase().replace(/[^a-z]+/g,'-'))}">${escapeHtml(x.status)}</span><strong>${x.count}</strong></button>`).join('');
+  $('dashboardStatusSummary').querySelectorAll('[data-summary-status]').forEach(el => el.addEventListener('click', () => { $('dashboardStatus').value=el.dataset.summaryStatus; renderDashboard(); }));
+  $('dashboardProjectsHeading').textContent = campus ? `Projects to track · ${campus}` : 'Projects to track';
+  $('dashboardProjectsSubheading').textContent = `${projects.length} matching project${projects.length===1?'':'s'} · Select any row to view full details, latest progress, deadlines, vendors, photos, and update history.`;
+  const tracked = [...projects].sort((a,b) => Number(!!b.overdue)-Number(!!a.overdue) || (a.deadline||'9999-99-99').localeCompare(b.deadline||'9999-99-99')).slice(0,12);
+  $('recentProjects').innerHTML = tracked.length ? `<div class="table-wrap"><table><thead><tr><th>Project / ID</th><th>Campus / Location</th><th>Assigned to</th><th>Status</th><th>Progress</th><th>Deadline</th><th>Last updated</th><th>Open</th></tr></thead><tbody>${tracked.map(p=>`<tr class="clickable-row" data-project-id="${escapeHtml(p.id)}"><td><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.id)} · ${escapeHtml(p.type)}</small></td><td>${escapeHtml(p.campus)}${p.location?`<small>${escapeHtml(p.location)}</small>`:''}</td><td>${escapeHtml(p.assignedTo||'—')}</td><td><span class="status-pill ${escapeHtml(String(p.status||'').toLowerCase().replace(/[^a-z]+/g,'-'))}">${escapeHtml(p.status)}</span>${p.overdue?'<small class="overdue-label">Overdue</small>':''}</td><td><div class="progress-cell"><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%"></span></div><small>${Number(p.progress)||0}%</small></div></td><td>${escapeHtml(p.deadline||'—')}</td><td>${escapeHtml(p.lastUpdated||'—')}</td><td><button type="button" class="action-btn" data-open-project="${escapeHtml(p.id)}">View details</button></td></tr>`).join('')}</tbody></table></div>${projects.length>tracked.length?`<p class="table-count">Showing 12 of ${projects.length} matching projects. Use filters or open the project register to see all.</p>`:''}` : emptyState('No projects match these dashboard filters. Change or reset the filters to see more projects.');
+  $('recentProjects').querySelectorAll('[data-project-id]').forEach(el=>el.addEventListener('click',e=>{ if (e.target.closest('[data-open-project]')) return; openProject(el.dataset.projectId); }));
+  $('recentProjects').querySelectorAll('[data-open-project]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openProject(el.dataset.openProject);}));
+}
+function applyMetricFilter(filter) {
+  if (filter.startsWith('status:')) $('dashboardStatus').value = filter.slice(7);
+  else if (filter.startsWith('type:')) $('dashboardType').value = filter.slice(5);
+  else if (filter === 'all') { $('dashboardStatus').value=''; $('dashboardType').value=''; }
+  else if (filter === 'overdue' || filter === 'dueSoon') {
+    AppState.projectQuickFilter=filter;
+    showView('projects'); $('campusFilter').value=$('dashboardCampus').value; $('statusFilter').value=$('dashboardStatus').value; $('typeFilter').value=$('dashboardType').value; $('projectSearch').value=$('dashboardSearch').value;
+    renderProjects();
+    return;
+  }
+  showView('dashboard'); renderDashboard();
+  if (filter.startsWith('status:') || filter.startsWith('type:')) {
+    // Keep the filtered dashboard in place so its project rows remain directly accessible.
+  }
+}
+function renderProjects() {
+  if (!$('projectTable')) return;
+  const q = $('projectSearch').value.trim().toLowerCase(), status = $('statusFilter').value, type = $('typeFilter').value, campus = $('campusFilter').value;
+  const rows = AppState.projects.filter(p => (!campus || p.campus===campus) && (!status || p.status===status) && (!type || p.type===type) && (!q || [p.id,p.title,p.location,p.campus,p.assignedTo,p.description].some(v=>String(v||'').toLowerCase().includes(q))) && (!AppState.projectQuickFilter || (AppState.projectQuickFilter==='overdue' ? p.overdue && !['Completed','Cancelled'].includes(p.status) : isDueSoon(p))));
+  $('projectTable').innerHTML = rows.length ? `<div class="table-wrap"><table><thead><tr><th>Project</th><th>Campus / Location</th><th>Type</th><th>Status</th><th>Progress</th><th>Deadline</th><th>Priority</th></tr></thead><tbody>${rows.map(p=>projectRow(p,true)).join('')}</tbody></table></div><p class="table-count">Showing ${rows.length} of ${AppState.projects.length} projects${AppState.projectQuickFilter ? ` · ${AppState.projectQuickFilter==='overdue'?'Overdue only':'Due within 7 days'}` : ''}</p>` : emptyState('No projects match the current filters.');
+  $('projectTable').querySelectorAll('[data-project-id]').forEach(el=>el.addEventListener('click',()=>openProject(el.dataset.projectId)));
+}
+function projectRow(p, expanded=false) {
+  const statusClass = String(p.status||'').toLowerCase().replace(/[^a-z]+/g,'-');
+  return `<tr class="clickable-row" data-project-id="${escapeHtml(p.id)}"><td><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.id)}</small></td><td>${escapeHtml(p.campus)}${p.location?`<small>${escapeHtml(p.location)}</small>`:''}</td>${expanded?`<td>${escapeHtml(p.type)}</td>`:''}<td><span class="status-pill ${escapeHtml(statusClass)}">${escapeHtml(p.status)}</span>${p.overdue?'<small class="overdue-label">Overdue</small>':''}</td><td><div class="progress-cell"><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%"></span></div><small>${Number(p.progress)||0}%</small></div></td><td>${escapeHtml(p.deadline||'—')}</td>${expanded?`<td>${escapeHtml(p.priority)}</td>`:''}</tr>`;
+}
+function emptyState(message) { return `<div class="empty-state">${escapeHtml(message)}</div>`; }
+function openProject(projectId) {
+  $('detailContent').innerHTML = '<p>Loading project details…</p>'; $('detailModal').classList.remove('hidden');
+  google.script.run.withSuccessHandler(data=>renderProjectDetails(data)).withFailureHandler(err=>{$('detailContent').innerHTML=`<p class="error-text">${escapeHtml(errorMessage(err))}</p>`;}).getProjectDetails(projectId);
+}
+function renderProjectDetails(data) {
+  const p = data.project; const updates = data.updates || [];
+  let deadlineControl = '';
+  if (AppState.permissions.canChangeDeadline) deadlineControl = `<form id="deadlineForm" class="deadline-form"><label>Official deadline <input type="date" name="deadline" value="${escapeHtml(p.deadline||'')}" required></label><button class="btn btn-secondary" type="submit">Change deadline</button><span id="deadlineMessage" class="form-message"></span></form>`;
+  $('detailContent').innerHTML = `<div class="detail-header"><p class="eyebrow">${escapeHtml(p.id)} · ${escapeHtml(p.campus)}</p><h2 id="detailTitle">${escapeHtml(p.title)}</h2><span class="status-pill ${escapeHtml(String(p.status).toLowerCase().replace(/[^a-z]+/g,'-'))}">${escapeHtml(p.status)}</span> <button type="button" id="detailUpdateButton" class="btn btn-primary">＋ Submit update</button></div><p>${escapeHtml(p.description)}</p><div class="detail-grid"><span><b>Type</b>${escapeHtml(p.type)}</span><span><b>Priority</b>${escapeHtml(p.priority)}</span><span><b>Location</b>${escapeHtml(p.location||'—')}</span><span><b>Assigned to</b>${escapeHtml(p.assignedTo||'—')}</span><span><b>Created by</b>${escapeHtml(p.createdBy||'—')}</span><span><b>Start date</b>${escapeHtml(p.startDate||'—')}</span><span><b>Original deadline</b>${escapeHtml(p.originalDeadline||'—')}</span><span><b>Current deadline</b>${escapeHtml(p.deadline||'—')}</span><span><b>Overall project progress</b>${Number(p.progress)||0}%</span><span><b>Last updated</b>${escapeHtml(p.lastUpdated||'—')}</span><span><b>Completion date</b>${escapeHtml(p.completionDate||'—')}</span></div><div class="detail-progress"><div><strong>Overall project progress</strong><b>${Math.max(0,Math.min(100,Number(p.progress)||0))}%</b></div><div class="progress-track"><span style="width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%"></span></div></div>${deadlineControl}<div class="history-heading"><h3>Update history</h3><span>${updates.length} update${updates.length===1?'':'s'}</span></div>${updates.length?updates.map(updateCard).join(''):emptyState('No updates have been submitted for this project yet.')}`;
+  $('detailUpdateButton').addEventListener('click',()=>{ closeModal(); showView('update'); $('updateProjectSelect').value=p.id; updateSelectedProjectCard(); });
+  if (AppState.permissions.canChangeDeadline) $('deadlineForm').addEventListener('submit',e=>submitDeadlineChange(e,p.id));
+}
+function updateCard(u) {
+  const photos = u.photos || [];
+  return `<article class="history-card"><div class="history-card-top"><div><strong>${escapeHtml(u['Update ID']||'Update')}</strong><small>${escapeHtml(u['Updated By']||'')} · ${escapeHtml(u['Update Timestamp']||'')}</small></div><span class="status-pill ${escapeHtml(String(u.Status||'').toLowerCase().replace(/[^a-z]+/g,'-'))}">${escapeHtml(u.Status||'')}</span></div><p><b>Work completed:</b> ${escapeHtml(u['Work Completed']||'')}</p><p><b>Remarks:</b> ${escapeHtml(u.Remarks||'')}</p><div class="detail-grid"><span>Current stage progress: ${u['Stage Progress Percentage'] === '' || u['Stage Progress Percentage'] == null ? 'Not recorded' : (Number(u['Stage Progress Percentage']) || 0) + '%'}</span><span>Overall project progress: ${Number(u['Overall Project Progress Percentage'])||0}%</span><span>Update type: ${escapeHtml(u['Update Type']||'')}</span><span>Vendor name (reference for current stage): ${escapeHtml(u['Vendor Name']||'—')}</span></div>${u['Deadline Change Request']?`<p><b>Deadline request/reference:</b> ${escapeHtml(u['Deadline Change Request'])}</p>`:''}${photos.length?`<div class="history-photos">${photos.map((url,i)=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Photo ${i+1} ↗</a>`).join('')}</div>`:''}</article>`;
+}
+function submitDeadlineChange(event, projectId) {
+  event.preventDefault(); const form=event.currentTarget; const button=form.querySelector('button'); button.disabled=true;
+  setMessage('deadlineMessage','Updating official deadline…');
+  google.script.run.withSuccessHandler(result=>{button.disabled=false;setMessage('deadlineMessage',result.message);showToast(result.message);refreshAllData(()=>openProject(projectId));})
+    .withFailureHandler(err=>{button.disabled=false;setMessage('deadlineMessage',errorMessage(err),true);}).changeProjectDeadline({projectId,deadline:new FormData(form).get('deadline')});
+}
+function closeModal() { $('detailModal')?.classList.add('hidden'); }
+function submitUser(event) {
+  event.preventDefault(); const form=event.currentTarget; const button=form.querySelector('button[type="submit"]'); const raw=Object.fromEntries(new FormData(form).entries());
+  const payload={...raw,active:raw.active==='true'}; button.disabled=true; setMessage('userMessage','Saving user…');
+  google.script.run.withSuccessHandler(result=>{button.disabled=false;setMessage('userMessage',result.message);form.reset();loadAdminData();refreshAllData();showToast(result.message);})
+    .withFailureHandler(err=>{button.disabled=false;setMessage('userMessage',errorMessage(err),true);}).addOrUpdateUser(payload);
+}
+function loadAdminData() {
+  if (!AppState.permissions.canManageUsers) return;
+  google.script.run.withSuccessHandler(data=>{AppState.admin=data;renderAdmin();}).withFailureHandler(err=>showToast(errorMessage(err),true)).getAdminData();
+}
+function renderAdmin() {
+  if (!AppState.admin) return;
+  const users=AppState.admin.users||[];
+  $('userTable').innerHTML=users.length?`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>${users.map(u=>`<tr><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.role)}</td><td>${escapeHtml(u.active)}</td></tr>`).join('')}</tbody></table></div>`:emptyState('No users registered.');
+  const logs=AppState.admin.logs||[];
+  $('activityTable').innerHTML=logs.length?`<div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Project ID</th><th>Details</th></tr></thead><tbody>${logs.map(l=>`<tr><td>${escapeHtml(l.timestamp)}</td><td>${escapeHtml(l.actor)}</td><td>${escapeHtml(l.action)}</td><td>${escapeHtml(l.projectId||'—')}</td><td>${escapeHtml(l.details)}</td></tr>`).join('')}</tbody></table></div>`:emptyState('No activity recorded yet.');
+}
+function refreshAllData(callback) {
+  google.script.run.withSuccessHandler(data=>{const oldView=AppState.activeView;Object.assign(AppState,data);refreshProjectSelect();renderDashboard();renderProjects();updateSelectedProjectCard();if(AppState.permissions.canManageUsers)loadAdminData();if(callback)callback();else showView(oldView);})
+    .withFailureHandler(err=>showToast(errorMessage(err),true)).getInitialData();
+}
+</script>
