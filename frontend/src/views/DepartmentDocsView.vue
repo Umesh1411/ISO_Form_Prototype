@@ -70,11 +70,12 @@ import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Breadcrumb from '../components/Breadcrumb.vue';
 import { api } from '../services/api.js';
+import { FALLBACK_DOCUMENTS } from '../services/formsFallback.js';
 
 const route = useRoute();
 const router = useRouter();
 const deptId = computed(() => route.params.deptId);
-const documents = ref([]);
+const documents = ref(FALLBACK_DOCUMENTS.filter(d => d.department_id === route.params.deptId));
 const searchQuery = ref('');
 
 const deptNames = {
@@ -86,13 +87,14 @@ const deptNames = {
 const deptLabel = computed(() => deptNames[deptId.value] || 'Department Forms');
 
 async function loadForms() {
+  documents.value = FALLBACK_DOCUMENTS.filter(d => d.department_id === deptId.value);
   try {
     const res = await api.getDocumentsByDepartment(deptId.value);
-    if (res.success) {
+    if (res.success && Array.isArray(res.data) && res.data.length > 0) {
       documents.value = res.data;
     }
   } catch (err) {
-    console.error('Failed to load forms:', err);
+    console.warn('Using bundled forms catalog (backend offline):', err.message);
   }
 }
 

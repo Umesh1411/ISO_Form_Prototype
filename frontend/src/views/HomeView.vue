@@ -58,19 +58,20 @@ import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import Breadcrumb from '../components/Breadcrumb.vue';
 import { api } from '../services/api.js';
+import { FALLBACK_DEPARTMENTS } from '../services/formsFallback.js';
 
 const router = useRouter();
 const searchQuery = ref('');
-const departments = ref([]);
+const departments = ref([...FALLBACK_DEPARTMENTS]);
 
 onMounted(async () => {
   try {
     const res = await api.getDepartments();
-    if (res.success) {
+    if (res.success && Array.isArray(res.data) && res.data.length > 0) {
       departments.value = res.data;
     }
   } catch (err) {
-    console.error('Failed to load departments:', err);
+    console.warn('Using bundled department catalog (backend offline):', err.message);
   }
 });
 

@@ -212,6 +212,7 @@ import CallRegistrationCanvas from '../components/editor/CallRegistrationCanvas.
 import RegisterTableCanvas from '../components/editor/RegisterTableCanvas.vue';
 import ElectricalSpecialCanvas from '../components/editor/ElectricalSpecialCanvas.vue';
 import { api } from '../services/api.js';
+import { FALLBACK_DOCUMENTS } from '../services/formsFallback.js';
 
 const route = useRoute();
 const docId = computed(() => route.params.docId);
@@ -262,9 +263,17 @@ const isHodEditable = computed(() => !hasHierarchy.value || (activeDesk.value ==
 const isDirectorEditable = computed(() => !hasHierarchy.value || (activeDesk.value === 'director' && currentStep.value === 3));
 
 async function loadDocument() {
+  const localDoc = FALLBACK_DOCUMENTS.find(d => d.id === docId.value);
+  if (localDoc) {
+    docData.value = { ...localDoc };
+    docTitle.value = localDoc.title;
+    content.value = JSON.parse(JSON.stringify(localDoc.content || {}));
+    autoFillIdentityFields();
+    syncActiveDeskToStage();
+  }
   try {
     const res = await api.getDocumentById(docId.value);
-    if (res.success) {
+    if (res.success && res.data) {
       docData.value = res.data;
       docTitle.value = res.data.title;
       content.value = res.data.content || {};
@@ -272,7 +281,7 @@ async function loadDocument() {
       syncActiveDeskToStage();
     }
   } catch (err) {
-    console.error('Failed to load ISO document:', err);
+    console.warn('Loaded fallback template (backend offline):', err.message);
   }
 }
 
