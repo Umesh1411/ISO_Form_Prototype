@@ -40,10 +40,10 @@
       "has_hierarchy": false,
       "content": {
         "department": "Mechanical Maintenance",
-        "name": "Prof. Umesh Shinde",
+        "name": "Prof. Vijay Marathe",
         "room_no": "Room 1201 (Machine Shop)",
         "ext_mobile": "Ext. 3421 / 9822011111",
-        "email": "umesh.shinde@vit.edu",
+        "email": "vijay.marathe@vit.edu",
         "problem_description": "Lathe machine #4 spindle vibration and excessive lubrication oil leak observed during practical session."
       }
     },
@@ -123,13 +123,13 @@
       "content": {
         "workflow_stage": "HOD_REVIEW",
         "proposing_department": "Civil Maintenance Housekeeping",
-        "contact_person": "Prof. Umesh Shinde",
+        "contact_person": "Prof. Vijay Marathe",
         "extension_no": "3120",
         "building": "Building 2",
         "floor": "2nd Floor",
         "room_lab": "Room 2204 (Environmental Lab)",
         "date": "25/10/2026",
-        "signature_contact": "Prof. Umesh Shinde",
+        "signature_contact": "Prof. Vijay Marathe",
         "remarks_hod": "Verified on site. Necessary for lab safety before university practical inspection.",
         "date_hod": "25/10/2026",
         "signature_hod": "Dr. V. S. Deshpande",
@@ -169,8 +169,8 @@
         "date_completion": "22/10/2026",
         "signature_bract": "Er. Sandeep Patil",
         "name_bract": "Er. Sandeep Patil (BRACT Representative)",
-        "signature_coordinator": "Prof. Umesh Shinde",
-        "name_coordinator": "Prof. Umesh Shinde (Work Coordinator)",
+        "signature_coordinator": "Prof. Vijay Marathe",
+        "name_coordinator": "Prof. Vijay Marathe (Work Coordinator)",
         "signature_staff": "Dr. V. S. Deshpande",
         "name_staff": "Dr. V. S. Deshpande (HOD / Concerned Dept)"
       }
@@ -190,13 +190,13 @@
       "content": {
         "workflow_stage": "HOD_REVIEW",
         "proposing_department": "Civil Maintenance Housekeeping",
-        "contact_person": "Prof. Umesh Shinde",
+        "contact_person": "Prof. Vijay Marathe",
         "extension_no": "3140",
         "building": "Main Building",
         "floor": "Ground Floor",
         "room_number": "Auditorium & Seminar Halls",
         "date": "26/10/2026",
-        "signature_contact": "Prof. Umesh Shinde",
+        "signature_contact": "Prof. Vijay Marathe",
         "remarks_hod": "Special cleaning drive for upcoming national conference.",
         "date_hod": "26/10/2026",
         "signature_hod": "Dr. V. S. Deshpande",
@@ -269,10 +269,10 @@
       "has_hierarchy": false,
       "content": {
         "department": "Electrical Maintenance",
-        "name": "Prof. Umesh Shinde",
+        "name": "Prof. Vijay Marathe",
         "room_no": "Room 3104 (Power Electronics Lab)",
         "ext_mobile": "Ext. 3612 / 9822099887",
-        "email": "umesh.shinde@vit.edu",
+        "email": "vijay.marathe@vit.edu",
         "problem_description": "Three-phase distribution MCB tripping on bench #3 whenever variac load exceeds 10A."
       }
     },
@@ -333,7 +333,7 @@
       "content": {
         "workflow_stage": "HOD_REVIEW",
         "date": "25/10/2026",
-        "staff_name": "Prof. Umesh Shinde",
+        "staff_name": "Prof. Vijay Marathe",
         "room_no": "Room 4108",
         "phone_number": "9822011111",
         "load_description": "15 Desktop Workstations (350W each), 1 Laser Network Printer (600W), and 2 Managed Switches for AI/ML Research Lab.",
@@ -445,7 +445,7 @@
         "building": "Building 1",
         "room_no": "Lab 1304",
         "date_requisition": "25/10/2026",
-        "contact_person": "Prof. Umesh Shinde",
+        "contact_person": "Prof. Vijay Marathe",
         "intercom": "3410",
         "mobile": "9822011111",
         "records": [
@@ -455,11 +455,11 @@
         "total_expenses": "Rs. 14,500/- (Approx.)",
         "recommended_status": "Recommended",
         "comments_electrical": "Load balanced on R-Y-B sub-distribution board; material available in electrical store.",
-        "signature_contact": "Prof. Umesh Shinde",
+        "signature_contact": "Prof. Vijay Marathe",
         "date_contact": "25/10/2026",
         "signature_hod": "Dr. S. M. Shinde (HOD)",
         "date_hod": "26/10/2026",
-        "signature_completion": "Verified & Energized - Prof. Umesh Shinde",
+        "signature_completion": "Verified & Energized - Prof. Vijay Marathe",
         "director_approval": "Sanctioned — Dr. Rajesh Jalnekar (Director VIT)",
         "date_director": "26/10/2026"
       }

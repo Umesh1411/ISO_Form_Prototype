@@ -6,7 +6,7 @@
         👨‍🎓
       </div>
       <div class="user-details">
-        <span class="user-name">UMESH SHINDE</span>
+        <span class="user-name">VIJAY MARATHE</span>
         <span class="status-badge-active">
           <span class="status-dot"></span>
           Active

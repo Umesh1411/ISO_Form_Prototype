@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS iso_documents (
   has_hierarchy TINYINT(1) DEFAULT 0,
   workflow_stage VARCHAR(50) DEFAULT 'DRAFT',
   content_json LONGTEXT NOT NULL,
-  updated_by VARCHAR(120) DEFAULT 'Prof. Umesh Shinde',
+  updated_by VARCHAR(120) DEFAULT 'Prof. Vijay Marathe',
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE,
   FOREIGN KEY (id) REFERENCES form_definitions(id) ON DELETE CASCADE,

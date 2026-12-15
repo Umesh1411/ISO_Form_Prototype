@@ -104,7 +104,7 @@ class ApiController {
                 doc.workflowStage = body.content.workflow_stage.toString()
             }
         }
-        doc.updatedBy = "Prof. Umesh Shinde"
+        doc.updatedBy = "Prof. Vijay Marathe"
         doc.updatedAt = LocalDateTime.now()
         documentRepo.save(doc)
 
@@ -113,7 +113,7 @@ class ApiController {
             documentId: docId,
             departmentId: doc.departmentId,
             action: "UPDATE_DOCUMENT",
-            performedBy: "Prof. Umesh Shinde",
+            performedBy: "Prof. Vijay Marathe",
             details: "Saved Word document edits for ${doc.formNumber} (${doc.title})",
             ipAddress: "127.0.0.1",
             createdAt: LocalDateTime.now()
@@ -145,7 +145,7 @@ class ApiController {
             documentId: docId,
             departmentId: doc.departmentId,
             action: "EXPORT_DOCX",
-            performedBy: "Prof. Umesh Shinde",
+            performedBy: "Prof. Vijay Marathe",
             details: "Exported exact-template DOCX: ${filename}",
             ipAddress: "127.0.0.1",
             createdAt: LocalDateTime.now()

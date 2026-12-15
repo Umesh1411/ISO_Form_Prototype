@@ -10,7 +10,7 @@ async function startServer() {
       console.log('========================================================');
       console.log(`🚀 EduCampus ISO Forms Backend API running on port ${PORT}`);
       console.log(`   Database Engine: [${getEngine().toUpperCase()}]`);
-      console.log(`   Demo Identity: Active (Prof. Umesh Shinde)`);
+      console.log(`   Demo Identity: Active (Prof. Vijay Marathe)`);
       console.log(`   Health Check: http://localhost:${PORT}/api/health`);
       console.log('========================================================');
     });

@@ -72,7 +72,7 @@ export async function updateDocument(req, res) {
     const nextTitle = req.body.title ?? existing.title;
     const nextContent = req.body.content ?? existing.content;
     const nextStage = nextContent?.workflow_stage || existing.workflow_stage || 'DRAFT';
-    const updatedBy = req.user?.name || 'Prof. Umesh Shinde';
+    const updatedBy = req.user?.name || 'Prof. Vijay Marathe';
 
     await db.execute(
       'UPDATE iso_documents SET title = ?, workflow_stage = ?, content_json = ?, updated_by = ? WHERE id = ?',
@@ -121,7 +121,7 @@ export async function exportDocumentDocx(req, res) {
       documentId: docId,
       departmentId: doc.department_id,
       action: 'EXPORT_DOCX',
-      performedBy: req.user?.name || 'Prof. Umesh Shinde',
+      performedBy: req.user?.name || 'Prof. Vijay Marathe',
       details: `Exported exact-template DOCX: ${filename}`
     });
 

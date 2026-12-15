@@ -45,8 +45,8 @@
       </button>
 
       <!-- User Monogram Circle from screenshot -->
-      <div class="header-avatar-circle" title="Umesh Shinde">
-        US
+      <div class="header-avatar-circle" title="Vijay Marathe">
+        VM
       </div>
     </div>
   </header>

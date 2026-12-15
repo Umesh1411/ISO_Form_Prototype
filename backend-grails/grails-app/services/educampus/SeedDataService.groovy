@@ -96,7 +96,7 @@ class SeedDataService {
                     hasHierarchy: Boolean.valueOf(doc.has_hierarchy.toString()),
                     workflowStage: wf,
                     contentJson: JsonOutput.toJson(doc.content ?: [:]),
-                    updatedBy: "Prof. Umesh Shinde",
+                    updatedBy: "Prof. Vijay Marathe",
                     updatedAt: LocalDateTime.now()
                 ))
             }

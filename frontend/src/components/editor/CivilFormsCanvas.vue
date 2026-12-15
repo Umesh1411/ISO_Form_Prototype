@@ -7,7 +7,7 @@
 
     <div :class="['doc-outline-box', !isFacultyEditable ? 'section-locked' : '']">
       <div v-if="!isFacultyEditable" class="lock-indicator-pill no-print">
-        🔒 Section Locked (Filled by Faculty: Prof. Umesh Shinde)
+        🔒 Section Locked (Filled by Faculty: Prof. Vijay Marathe)
       </div>
 
       <div class="box-title-center">Summary  of Proposed Work</div>
@@ -198,7 +198,7 @@
 
     <div :class="['doc-outline-box', !isFacultyEditable ? 'section-locked' : '']">
       <div v-if="!isFacultyEditable" class="lock-indicator-pill no-print">
-        🔒 Section Locked (Filled by Faculty: Prof. Umesh Shinde)
+        🔒 Section Locked (Filled by Faculty: Prof. Vijay Marathe)
       </div>
 
       <div class="box-title-center">Summary  of Required Work</div>

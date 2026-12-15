@@ -49,7 +49,7 @@
         <div class="hierarchy-progress-steps">
           <div :class="['step-item', isStepPassed(1) ? 'step-done' : (currentStep === 1 ? 'step-current' : '')]">
             <span class="step-num">1</span>
-            <span>{{ stepLabels[0] }} (Prof. Umesh Shinde)</span>
+            <span>{{ stepLabels[0] }} (Prof. Vijay Marathe)</span>
           </div>
           <span class="step-arrow">➔</span>
           <div :class="['step-item', isStepPassed(2) ? 'step-done' : (currentStep === 2 ? 'step-current' : '')]">
@@ -113,7 +113,7 @@
               {{ docData?.form_number }} — {{ docTitle }}
             </div>
             <div style="font-size:11px; color:#64748b; margin-top:2px;">
-              Department: <strong>{{ deptDisplayName }}</strong> (Auto-Fetched) | Logged-in Faculty: <strong>Prof. Umesh Shinde</strong> (Auto-Filled)
+              Department: <strong>{{ deptDisplayName }}</strong> (Auto-Fetched) | Logged-in Faculty: <strong>Prof. Vijay Marathe</strong> (Auto-Filled)
             </div>
           </div>
         </div>
@@ -296,7 +296,7 @@ function syncActiveDeskToStage() {
 }
 
 function autoFillIdentityFields() {
-  const faculty = 'Prof. Umesh Shinde';
+  const faculty = 'Prof. Vijay Marathe';
   const dept = docData.value?.department || 'Maintenance Department';
   const hodName = deptId.value === 'electrical' ? 'Dr. S. M. Shinde' : 'Dr. V. S. Deshpande';
   const directorName = 'Dr. Rajesh Jalnekar';

@@ -1,7 +1,7 @@
 # EduCampus Form Automation — API Specification
 
 **Base URL**: `/api`  
-**Authentication**: `DEMO_STANDALONE` (`Prof. Umesh Shinde` via `X-EduCampus-Auth-Mode`)  
+**Authentication**: `DEMO_STANDALONE` (`Prof. Vijay Marathe` via `X-EduCampus-Auth-Mode`)  
 **Backend Engines**: Grails / Spring Boot with Groovy (`backend-grails/`) & Node.js / Express (`backend/`)
 
 ---

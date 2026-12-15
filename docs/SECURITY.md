@@ -2,7 +2,7 @@
 
 ## 1. Identity & Credentials Policy
 - **No Credential Harvesting**: The prototype does not request, store, or proxy production faculty or student passwords.
-- **Demo Identity Provider**: For standalone development, a mock faculty context (`Prof. Umesh Shinde`) is supplied and tagged with `X-EduCampus-Auth-Mode: DEMO_STANDALONE`.
+- **Demo Identity Provider**: For standalone development, a mock faculty context (`Prof. Vijay Marathe`) is supplied and tagged with `X-EduCampus-Auth-Mode: DEMO_STANDALONE`.
 - **No Session Hijacking**: The application never extracts browser cookies or automates authenticated production EduCampus endpoints.
 - **Future Production Integration**: Production deployment integrates strictly via institutional SSO (SAML 2.0 / OAuth 2.0 / OpenID Connect) or an institution-approved API gateway.
 

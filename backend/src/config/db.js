@@ -88,7 +88,7 @@ class EmbeddedStore {
       iso_documents: seed.documents.map(doc => ({
         ...doc,
         workflow_stage: doc.content?.workflow_stage || 'DRAFT',
-        updated_by: 'Prof. Umesh Shinde',
+        updated_by: 'Prof. Vijay Marathe',
         updated_at: now
       })),
       audit_logs: [

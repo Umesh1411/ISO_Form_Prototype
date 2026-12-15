@@ -55,7 +55,7 @@ class IsoDocument {
     String workflowStage = "DRAFT"
     @Column(columnDefinition = "LONGTEXT")
     String contentJson
-    String updatedBy = "Prof. Umesh Shinde"
+    String updatedBy = "Prof. Vijay Marathe"
     LocalDateTime updatedAt = LocalDateTime.now()
 }
 

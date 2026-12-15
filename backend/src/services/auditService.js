@@ -5,7 +5,7 @@ export async function logAudit({
   documentId,
   departmentId = null,
   action,
-  performedBy = 'Prof. Umesh Shinde',
+  performedBy = 'Prof. Vijay Marathe',
   details = '',
   ipAddress = '127.0.0.1'
 }) {
