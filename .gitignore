@@ -12,3 +12,4 @@ backend-grails/build/
 backend-grails/.gradle/
 backend-grails/bin/
 .github/modernize/
+project_creation_files/
