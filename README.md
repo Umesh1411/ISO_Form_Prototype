@@ -1,8 +1,12 @@
-# EduCampus ISO Forms Automation System
+# EduCampus — ISO Forms Automation System
+
+![Vue](https://img.shields.io/badge/Vue-Frontend-059669?style=for-the-badge) ![Grails](https://img.shields.io/badge/Grails-Groovy-2563EB?style=for-the-badge) ![Python](https://img.shields.io/badge/Python-DOCX%20engine-7C3AED?style=for-the-badge)
+
+[Architecture](#system-architecture--data-flow) · [Forms](#complete-iso-forms-inventory-18-forms-active) · [Quick start](#quick-start) · [Validation](#review-and-validation-checklist)
 
 An institutional web application prototype for **Vishwakarma Institute of Technology, Pune**, providing an **integrated, in-browser Word Document Editor** across all **18 official ISO 9001 maintenance & compliance forms** in three engineering maintenance departments: **Mechanical Maintenance**, **Civil Maintenance Housekeeping**, and **Electrical Maintenance**.
 
-Designed around the EduCampus institutional portal aesthetic, the application eliminates manual paperwork and formatting errors by letting faculty, department heads (HODs), and institutional leadership edit directly inside the exact layout of each official `.docx` form, persist changes to a relational database, print cleanly on single pages with watermarks intact, and download populated `.docx` files with zero template drift.
+Designed around the EduCampus institutional portal aesthetic, the application aims to reduce manual paperwork and formatting errors by letting faculty, department heads (HODs), and institutional leadership edit directly inside the exact layout of each official `.docx` form, persist changes to a relational database, print cleanly on single pages with watermarks intact, and download populated `.docx` files while aiming to preserve template layout.
 
 ---
 
@@ -274,3 +278,31 @@ ISO forms/
 - [API Specification](docs/API_SPEC.md)
 - [Security & Architectural Boundaries](docs/SECURITY.md)
 - [Template & Export Fidelity Checklist](docs/TEMPLATE_TEST_CHECKLIST.md)
+
+
+## Review and validation checklist
+
+| Demonstration step | What to prove |
+| --- | --- |
+| Open department and select a form | Correct inventory and form routing |
+| Enter synthetic records and save | Persistence and correct document identity |
+| Export a populated DOCX | Table layout, headers, fonts and field placement preserved |
+| Print from editor | Page count, watermark and boundaries |
+| Exercise approval and role changes | Authorized transitions enforced by server |
+| Run API and export tests | Record actual test results and environment |
+
+### Reporting and export flow
+
+```mermaid
+flowchart LR
+ A[Select authorized form] --> B[Edit synthetic record]
+ B --> C[Validate and persist]
+ C --> D{Output}
+ D -->|DOCX| E[Python template engine]
+ D -->|Print| F[Browser print layout]
+ E --> G[Compare populated output to original template]
+ F --> G
+ G --> H[Review and sign-off]
+```
+
+This is a prototype, not evidence of institutional production deployment or compliance certification. Use fictional records for demos. Confirm permission before redistributing institutional forms, logos or screenshots, and review [security documentation](docs/SECURITY.md) before exposing any service. The existing test and setup guide is preserved; no new runtime validation is claimed.
